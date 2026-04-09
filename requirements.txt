@@ -1,0 +1,6 @@
+Flask==3.0.0
+Werkzeug==3.0.0
+librosa==0.10.1
+# Uncomment the one you need below once we know the model type:
+# tensorflow==2.15.0
+# torch==2.1.2 torchaudio==2.1.2

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Audio Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-container">
+        <h1>Deepfake Audio Detector</h1>
+        <p class="subtitle">Upload an audio clip or record your voice to distinguish between real and AI-generated voices.</p>
+        
+        <div class="action-buttons">
+            <button id="record-btn" class="secondary-btn">
+                <span class="record-icon"></span>
+                <span id="record-text">Record Voice</span>
+            </button>
+        </div>
+
+        <div id="recording-indicator" class="hidden">
+            <div class="wave-container">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+            <p id="timer">00:00</p>
+        </div>
+        
+        <div class="or-divider">OR</div>
+
+        <form id="upload-form">
+            <label for="audio-upload" class="upload-label">
+                <div class="upload-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <span id="file-name">Click to upload audio file</span>
+            </label>
+            <input type="file" id="audio-upload" name="audio" accept="audio/*" required>
+            <button type="submit" id="submit-btn">
+                <span>Analyze Uploaded Audio</span>
+                <div class="loader" id="loader"></div>
+            </button>
+        </form>
+        
+        <div id="result-container" class="hidden">
+            <h2 id="result-label">Result</h2>
+            <div id="confidence-bar-bg" class="hidden">
+                <div id="confidence-bar-fill"></div>
+            </div>
+            <p id="result-message"></p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
